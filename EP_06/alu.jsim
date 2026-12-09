@@ -1,0 +1,26 @@
+
+.include "stdcell.jsim"
+.include "nominal.jsim"
+
+.include "arith32.jsim"
+.include "cmp.jsim"
+.include "bool.jsim"
+.include "shift.jsim"
+
+//------ begin ALU ------
+
+.subckt ALU alufn[5:0] A[31:0] B[31:0] Y[31:0] Z V N
+
+Xbool alufn[3:0] A[31:0] B[31:0] Ybool[31:0] bool
+
+Xshift alufn[1:0] A[31:0] B[4:0] Yshift[31:0] shift
+
+Xarith alufn[0] A[31:0] B[31:0] Yarith[31:0] Z V N arith_rca
+
+Xcmp alufn[2:1] Z V N Ycmp[31:0] cmp
+
+Xy alufn[4]#32 alufn[5]#32 Ycmp[31:0] Yarith[31:0] Ybool[31:0] Yshift[31:0] Y[31:0] mux4
+
+.ends
+
+//------ end ALU ------
